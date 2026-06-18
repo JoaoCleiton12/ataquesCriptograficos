@@ -1,5 +1,5 @@
 public class BruteForce {
-    static final int VARIABLE_BYTES = 3;    //quantidade de bytes que o atacante vai variar para tentar descobrir a chave total
+    static final int VARIABLE_BYTES = 4;    //quantidade de bytes que o atacante vai variar para tentar descobrir a chave total
     static final String PLAINTEXT_SECRET = "Senha: Abc@12345";  //Mensagem cifrada
     static final String KNOWN_PREFIX = "Senha:";    //A informação que o atacante conhece, tipo um cabeçalho
 
