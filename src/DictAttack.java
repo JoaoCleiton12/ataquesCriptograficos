@@ -31,13 +31,12 @@ public class DictAttack {
         System.out.println("Wordlist carregada:  " + wordlist.size() + " senhas");
 
         //Senha do usuário
-        String targetPass = "abc";
+        String targetPass = "monkey";
         byte[] targetKey  = deriveKey(targetPass);
         byte[] iv         = CryptoUtils.randomBytes(CryptoUtils.AES_IV_BYTES);
 
         System.out.println("Senha alvo:          \"" + targetPass + "\"");
         System.out.println("Chave derivada:      " + CryptoUtils.toHex(targetKey));
-        System.out.println("IV (público):        " + CryptoUtils.toHex(iv) + "\n");
 
 
         // Cifrar com a senha alvo

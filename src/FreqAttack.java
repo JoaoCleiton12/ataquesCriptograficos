@@ -160,11 +160,11 @@ public class FreqAttack {
         System.out.println("        " + ALPHABET);
         System.out.println("        " + key + "\n");
 
-        System.out.println("Texto original (primeiros 80 caracteres):");
-        System.out.println("        " + plaintext.substring(0, 80) + "...\n");
+        System.out.println("Texto original:");
+        System.out.println("        " + plaintext+ "\n");
 
-        System.out.println("Texto cifrado (primeiros 80 caracteres):");
-        System.out.println("        " + ciphertext.substring(0, 80) + "...\n");
+        System.out.println("Texto cifrado:");
+        System.out.println("        " + ciphertext+"\n");
 
 
         // Análise de frequência do ciphertext 
@@ -172,8 +172,8 @@ public class FreqAttack {
 
         double[] cipherFreq = analyzeFrequency(ciphertext);
 
-        System.out.println("  Letra | Freq. no ciphertext  | Freq. esperada");
-        System.out.println("  ------|----------------------|------------------------");
+        System.out.println("  Letra | Freq. no ciphertext  ");
+        System.out.println("  ------|----------------------");
 
         // Ordena as letras do ciphertext da mais frequente para a menos
         Integer[] order = new Integer[26];
@@ -182,7 +182,7 @@ public class FreqAttack {
 
         for (int i = 0; i < 10; i++) {
             int idx = order[i];
-            System.out.printf("    %c   |       %5.2f%%        |     (referência varia)%n",
+            System.out.printf("    %c   |       %5.2f%%        %n",
                     ALPHABET.charAt(idx), cipherFreq[idx]);
         }
 

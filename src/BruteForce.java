@@ -1,5 +1,5 @@
 public class BruteForce {
-    static final int VARIABLE_BYTES = 4;    //quantidade de bytes que o atacante vai variar para tentar descobrir a chave total
+    static final int VARIABLE_BYTES = 3;    //quantidade de bytes que o atacante vai variar para tentar descobrir a chave total
     static final String PLAINTEXT_SECRET = "Senha: Abc@12345";  //Mensagem cifrada
     static final String KNOWN_PREFIX = "Senha:";    //A informação que o atacante conhece, tipo um cabeçalho
 
@@ -31,7 +31,6 @@ public class BruteForce {
 
         System.out.println("Chave alvo gerada:  " + CryptoUtils.toHex(targetKey));
         System.out.println("Prefixo conhecido:  " + CryptoUtils.toHex(knownPrefix) + " + ?? ?? ??");
-        System.out.println("IV (público):       " + CryptoUtils.toHex(iv));
         System.out.println("Plaintext secreto:  \"" + PLAINTEXT_SECRET + "\"\n");
 
 
@@ -124,13 +123,6 @@ public class BruteForce {
             System.out.println("  Tentativas:        " + attempts + " / " + searchSpace);
             System.out.printf ("  Tempo:             %.4f segundos%n", totalSecs);
             System.out.println("  Velocidade média:  " + avgRate + " chaves/segundo\n");
-
-            System.out.println("-----------------------------------------------------");
-            System.out.println("  ANÁLISE: Para o AES-128 completo (2^128 chaves),");
-            double years = (Math.pow(2, 128) / avgRate) / (365.25 * 24 * 3600);
-            System.out.printf ("  com esta velocidade levaria ~%.2e anos.%n", years);
-            System.out.println("-----------------------------------------------------");
-
         } else {
             System.out.println("[FALHA] Nenhuma chave encontrada no espaço de busca.");
         }
